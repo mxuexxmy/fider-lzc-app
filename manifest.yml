@@ -1,0 +1,46 @@
+lzc-sdk-version: "0.1"
+name: Fider
+package: xyz.mxue.fider
+version: 0.0.1
+description: 让您的客户表达自己的意见，让他们告诉您他们的需求。花更少的时间猜测，花更多的时间打造合适的产品。
+homepage: https://github.com/getfider/fider
+author: getfider
+application:
+  subdomain: fider
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://fider.xyz.mxue.fider.lzcapp:3000/
+services:
+  fider-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:555494fe13a011d8
+    environment:
+      - POSTGRES_DB=fider
+      - POSTGRES_USER=fideruser
+      - POSTGRES_PASSWORD=fiderpass
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+    health_check:
+      test:
+        - CMD
+        - pg_isready
+        - -q
+        - -d
+        - fider
+        - -U
+        - fideruser
+  fider:
+    image: registry.lazycat.cloud/mxuexxmy/getfider/fider:43be97b6b3b1bdc2
+    environment:
+      - BASE_URL=https://fider.yourname.synology.me
+      - DATABASE_URL=postgresql://fideruser:fiderpass@fider-db:5432/fider?sslmode=disable
+      - JWT_SECRET=MariushostingMariushostingMari13
+      - EMAIL_NOREPLY=Your-own-gmail-address
+      - EMAIL_SMTP_HOST=smtp.gmail.com
+      - EMAIL_SMTP_PORT=587
+      - EMAIL_SMTP_USERNAME=Your-own-gmail-address
+      - EMAIL_SMTP_PASSWORD=Your-own-app-password
+      - EMAIL_SMTP_ENABLE_STARTTLS=true

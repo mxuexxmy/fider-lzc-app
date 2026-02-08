@@ -1,0 +1,36 @@
+{
+  "name": "Fider",
+  "package": "xyz.mxue.fider",
+  "description": "让您的客户表达自己的意见，让他们告诉您他们的需求。花更少的时间猜测，花更多的时间打造合适的产品。",
+  "homepage": "https://github.com/getfider/fider",
+  "author": "getfider",
+  "app_features": [],
+  "subdomain": "fider",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "fider_8417_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_postgres_17": {
+    "originalImage": "postgres:17",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:555494fe13a011d8",
+    "timestamp": "2025-03-09T00:13:45.758Z"
+  },
+  "fider-db_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "fider-db_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_getfider_fider_stable": {
+    "originalImage": "getfider/fider:stable",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/getfider/fider:43be97b6b3b1bdc2",
+    "timestamp": "2025-03-09T00:14:22.232Z"
+  }
+}

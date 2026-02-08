@@ -1,0 +1,36 @@
+services:
+  fider-db:
+    image: postgres:17
+    container_name: Fider-DB
+    hostname: fider-db
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-d", "fider", "-U", "fideruser"]
+      timeout: 45s
+      interval: 10s
+      retries: 10
+    volumes:
+      - /volume1/docker/fider:/var/lib/postgresql/data:rw
+    environment:
+      POSTGRES_DB: fider
+      POSTGRES_USER: fideruser
+      POSTGRES_PASSWORD: fiderpass
+    restart: on-failure:5
+
+  fider:
+    image: getfider/fider:stable
+    container_name: Fider
+    ports:
+      - 8417:3000
+    restart: on-failure:5
+    environment:
+      BASE_URL: https://fider.yourname.synology.me
+      DATABASE_URL: postgresql://fideruser:fiderpass@fider-db:5432/fider?sslmode=disable
+      JWT_SECRET: MariushostingMariushostingMari13
+      EMAIL_NOREPLY: Your-own-gmail-address
+      EMAIL_SMTP_HOST: smtp.gmail.com
+      EMAIL_SMTP_PORT: 587
+      EMAIL_SMTP_USERNAME: Your-own-gmail-address
+      EMAIL_SMTP_PASSWORD: Your-own-app-password
+      EMAIL_SMTP_ENABLE_STARTTLS: true
